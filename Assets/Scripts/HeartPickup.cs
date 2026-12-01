@@ -12,6 +12,7 @@ public class HeartPickup : MonoBehaviour
 
         health.Heal(GameManager.I.items.heartHeal);
         AudioManager.Play(pickupClip);
+        Effects.Burst(Effects.S.pickupFx, transform.position);   // золотые искры
         Destroy(gameObject);
     }
 }

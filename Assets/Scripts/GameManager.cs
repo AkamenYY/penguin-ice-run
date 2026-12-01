@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -26,6 +28,7 @@ public class GameManager : MonoBehaviour
     int fish;              // рыба на этом уровне
     float timeLeft;        // секунд до конца времени
     string sceneToLoad;    // какую сцену загрузить
+    bool hitStopping;      // идёт стоп-кадр
 
     void Awake()
     {
@@ -35,6 +38,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         timeLeft = level.timeLimit;
+        Effects.ApplyVolumes();   // эффекты выключены клавишей J — пост-обработка тоже выключена
         ShowMessage(level.startMessage, 4f);
 
         // враги из данных уровня: префаб, точка, поворот, длина патруля
@@ -47,6 +51,9 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        // J (или тап по FPS) — выключить / включить все эффекты (для видео «до / после»)
+        if (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) ToggleEffects();
+
         // сердца: живые — красные, потерянные — тёмные
         for (int i = 0; i < hearts.Length; i++)
             hearts[i].color = i < player.hp ? Color.red : new Color(0f, 0f, 0f, 0.4f);
@@ -73,6 +80,12 @@ public class GameManager : MonoBehaviour
             portal.Open();
             ShowMessage("THE PORTAL IS OPEN!", 2.5f);
         }
+    }
+
+    public void ToggleEffects()
+    {
+        Effects.Toggle();
+        ShowMessage(Effects.On ? "EFFECTS ON" : "EFFECTS OFF", 1f);
     }
 
     // надпись по центру на несколько секунд
@@ -112,9 +125,32 @@ public class GameManager : MonoBehaviour
         totalFish += fish;
         SaveSystem.CompleteLevel(level.number, totalFish);   // СОХРАНЕНИЕ, момент 1: после уровня
         ShowMessage("LEVEL COMPLETE!", 2.5f);
+        Effects.Burst(Effects.S.winFx, player.transform.position + Vector3.up);   // конфетти
         AudioManager.Play(winClip, false);
         sceneToLoad = level.nextScene;
         Invoke(nameof(LoadScene), 2.5f);
+    }
+
+    // СТОП-КАДР (hit stop): игра замирает на ~0.05 с при сильном ударе.
+    // Время ВСЕГДА возвращается: после ожидания (реальные секунды) и при смене сцены (OnDestroy).
+    public void HitStop()
+    {
+        if (!Effects.On || hitStopping || PauseMenu.Paused) return;
+        StartCoroutine(HitStopRoutine());
+    }
+
+    IEnumerator HitStopRoutine()
+    {
+        hitStopping = true;
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(Effects.S.hitStop);   // Realtime — иначе при timeScale 0 ждали бы вечно
+        if (!PauseMenu.Paused) Time.timeScale = 1f;                  // игрок нажал паузу во время стоп-кадра — паузу не снимаем
+        hitStopping = false;
+    }
+
+    void OnDestroy()
+    {
+        if (hitStopping && !PauseMenu.Paused) Time.timeScale = 1f;   // сцена сменилась посреди стоп-кадра
     }
 
     void LoadScene()

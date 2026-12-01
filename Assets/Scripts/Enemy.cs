@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // БАЗОВЫЙ класс всех врагов. Наследники: Seal, Patroller, Shooter, Charger, Boss.
@@ -39,8 +40,33 @@ public abstract class Enemy : MonoBehaviour
         {
             dead = true;
             AudioManager.Play(deathClip);
+            Effects.Burst(Effects.S.deathFx, transform.position + Vector3.up * 0.5f);   // облако при гибели
+            CameraFollow.Shake(Effects.S.shakeStrong);                                  // сильный удар — сильная тряска
+            if (GameManager.I != null) GameManager.I.HitStop();                         // стоп-кадр ~0.05 с
             Die();
         }
+        else
+        {
+            StartCoroutine(Flash());                     // вспышка шейдером HitFlash
+            CameraFollow.Shake(Effects.S.shakeSmall);    // лёгкая тряска
+        }
+    }
+
+    // ВСПЫШКА: свойство _Flash шейдера HitFlash (Shader Graph) = 1 → враг белый, потом снова 0.
+    // MaterialPropertyBlock — меняем только у ЭТОГО врага, общий материал не трогаем.
+    IEnumerator Flash()
+    {
+        if (!Effects.On) yield break;
+        Renderer[] parts = GetComponentsInChildren<Renderer>();
+        MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+        block.SetFloat("_Flash", 1f);
+        foreach (Renderer r in parts) r.SetPropertyBlock(block);
+
+        yield return new WaitForSeconds(Effects.S.flashTime);
+
+        block.SetFloat("_Flash", 0f);
+        foreach (Renderer r in parts) r.SetPropertyBlock(block);
     }
 
     protected virtual void Die()

@@ -12,6 +12,7 @@ public class Fish : MonoBehaviour
 
         GameManager.I.AddFish();
         AudioManager.Play(pickupClip);
+        Effects.Burst(Effects.S.pickupFx, transform.position);   // золотые искры
         Destroy(gameObject);
     }
 }

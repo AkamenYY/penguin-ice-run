@@ -13,6 +13,7 @@ public class PenguinController : MonoBehaviour
     Vector2 move;              // куда жмут стик (x — влево/вправо, y — вперёд/назад)
     bool grounded;             // стоим на льду?
     MovingPlatform platform;   // плывущая льдина под ногами
+    float fallSpeed;           // самая большая скорость падения в этом прыжке (для пыли при приземлении)
 
     void Awake()
     {
@@ -42,7 +43,16 @@ public class PenguinController : MonoBehaviour
         // под ногами есть лёд? (маленькая сфера у ног)
         Collider[] under = Physics.OverlapSphere(transform.position + Vector3.up * 0.2f, 0.3f,
                                                  Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        bool wasGrounded = grounded;
         grounded = under.Length > 0 && rb.linearVelocity.y < 0.5f;
+
+        // ПЫЛЬ: только что приземлились после быстрого падения → облачко снега у ног
+        if (!grounded) fallSpeed = Mathf.Max(fallSpeed, -rb.linearVelocity.y);
+        else
+        {
+            if (!wasGrounded && fallSpeed > Effects.S.landingSpeed) Effects.Burst(Effects.S.dustFx, transform.position);
+            fallSpeed = 0f;
+        }
         platform = grounded ? under[0].GetComponent<MovingPlatform>() : null;
 
         // направление относительно камеры: «вверх» на стике = туда, куда смотрит камера

@@ -22,6 +22,9 @@ public class Health : MonoBehaviour
 
         hp--;   // правило игры: любой удар = минус одно сердце
         AudioManager.Play(hurtClip);
+        Effects.Burst(Effects.S.hurtFx, transform.position + Vector3.up * 0.7f);   // красные искры
+        CameraFollow.Shake(Effects.S.shakeStrong);                                 // сильная тряска
+        GameManager.I.HitStop();                                                   // стоп-кадр
 
         if (hp <= 0) GameManager.I.Restart();
         else StartCoroutine(Blink());
