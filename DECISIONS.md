@@ -42,3 +42,16 @@ What I asked the AI agent (Claude), what it got wrong, what I changed and why.
 2026-11-25  Wind-up sound plays in Enemy.ShowWarning(true), so every enemy and the boss are heard before the hit. Repeated sounds get pitch 0.92–1.08 from a pool of 4 SFX sources, so one sound does not change the pitch of another.
 ```
 
+## Week 13 — Juice Pass (Assignment 13)
+
+```
+2026-12-02  Asked the agent for the simplest juice: one static Effects class, 6 particle prefabs (hit, pickup, enemy death, player hurt, landing dust, win confetti). Each is one short burst, Stop Action = Destroy, so nothing stays in the scene.
+2026-12-02  All juice numbers (shake power and time, hit stop 0.05 s, flash time, dust speed) live in Resources/Juice_Settings (ScriptableObject), not in the scripts.
+2026-12-02  Shader Graph: HitFlash = URP Lit with Lerp(BaseColor, FlashColor, Flash). Enemy materials use it; Enemy.TakeHit sets _Flash with a MaterialPropertyBlock, so only the hit enemy turns white, not every seal.
+2026-12-02  Hit stop sets timeScale 0 and waits with WaitForSecondsRealtime (normal WaitForSeconds would wait forever at timeScale 0). It does not run while paused and never un-pauses; OnDestroy puts time back if the scene changes in the middle.
+2026-12-02  Readability: first particles were 0.2 m — too small to see from the camera, so sizes ×1.8. White landing dust was invisible on white ice — changed it to blue-grey. Effects are short (0.35–1.2 s) and fade, so they never cover the red "!" or the buttons.
+2026-12-02  Post-processing: one Global Volume in every scene (Bloom 0.8, contrast +12, saturation +20, Vignette 0.3). Camera "Post Processing" was off in the level scenes, so nothing showed at first — turned it on.
+2026-12-02  The J key did not reach the game in the Device Simulator, so a tap on the FPS counter also toggles all effects. This is how I record before / after, also on the phone.
+2026-12-02  FPS on the phone: ___ in Level3_Arena (busy moment: ___). Profiler (Development APK): ___ ms per frame, biggest cost ___.
+```
+

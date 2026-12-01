@@ -12,6 +12,7 @@ collect the fish, open the portals and defeat the Walrus King.
 - **Enemies (Level3_Arena):** Patroller seal (Patrol → Chase → Attack), Shooter snowman (Watch → Aim → Cooldown), Charger walrus (Idle → WindUp → Charge → Rest). NavMesh + Raycast vision. Script map: `Docs/Enemy_Script_Map.png`
 - **Data (Assignment 11):** balance numbers in `Assets/Data` (Player_Stats, *_Stats, Boss_Stats, Item_Values, Level_01–04). Progress and volume in `save.json` (persistentDataPath). Level select, settings and Reset progress in the main menu.
 - **Sound (Assignment 12):** AudioMixer `Assets/Audio/GameMixer.mixer` (Master → Music → Tracks, Master → SFX; snapshots Normal and Paused). One `AudioManager` (DontDestroyOnLoad) plays the music with a 1 s crossfade and all sound effects with pitch 0.92–1.08. Music and SFX volume sliders in Settings (decibels, saved in `save.json`).
+- **Juice (Assignment 13):** particles on 6 events (`Assets/Effects`), Shader Graph hit flash on enemies (`Assets/Shaders/HitFlash.shadergraph`), screen shake and 0.05 s hit stop, URP Global Volume (Bloom, Color Adjustments, Vignette). Numbers in `Assets/Resources/Juice_Settings`. FPS counter at the bottom of the HUD — tap it (or press J) to turn all effects off / on. Script map: `Docs/Juice_Script_Map.png`. Profiler build: Tools → Build APK (Development).
 - **Author:** Madiyar Tokbergen — Game Development Fundamentals, Narxoz University
 
 AI use is logged in `AI_LOG.txt` and `DECISIONS.md`.
