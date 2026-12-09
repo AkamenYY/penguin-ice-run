@@ -55,3 +55,15 @@ What I asked the AI agent (Claude), what it got wrong, what I changed and why.
 2026-12-02  FPS on the phone: ___ in Level3_Arena (busy moment: ___). Profiler (Development APK): ___ ms per frame, biggest cost ___.
 ```
 
+## Weeks 14–15 — Release Sprint (Assignment 14–15)
+
+```
+2026-12-09  Asked the agent for AdMob with Google's TEST ids only (Resources/Ads_Config). Banner only in the main menu, interstitial only between levels and max once per 3 min, rewarded (+30 s) in the pause menu.
+2026-12-09  Bug: the interstitial in the Editor disappeared, because the next scene loaded at the same moment. Now the next level loads only after the ad is closed (callback).
+2026-12-09  Rewarded: time is added only in the reward callback (watched to the end), not when the ad closes.
+2026-12-09  Snowballs use ObjectPool: no Instantiate/Destroy in a fight. Bug found: two hits in one frame returned the same snowball twice — Finish() now checks activeSelf.
+2026-12-09  Languages kz/ru/en: one table Resources/Localization.txt (key = English text), LocalizedText on scene texts, choice saved in save.json (v3). Arial has no ә ғ қ ң ө ұ ү һ і on every phone, so all texts use Rubik Bold (OFL), with Best Fit for long Kazakh words.
+2026-12-09  New Settings buttons first covered the volume sliders — moved Language / Reset / Privacy into one row.
+2026-12-09  Release build: IL2CPP + ARM64, version 1.0.0 (code 2), signed AAB. The keystore is outside the project and *.keystore is in .gitignore; passwords are typed in Unity, not saved in git.
+```
+

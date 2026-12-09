@@ -101,3 +101,9 @@ InitTestScene*.unity*
 .DS_Store
 /Assets/Editor/ClaudeTools*
 .vscode/
+
+# signing keys never go to git
+*.keystore
+*.jks
+/Assets/_Recovery*
+/Claude outputs/
