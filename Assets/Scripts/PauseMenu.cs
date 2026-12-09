@@ -35,6 +35,13 @@ public class PauseMenu : MonoBehaviour
         AudioManager.I.SetPaused(false);
     }
 
+    // кнопка «+30 SEC (AD)»: rewarded-реклама. Время добавляется ТОЛЬКО в колбэке награды (досмотрел до конца)
+    public void WatchAdForTime()
+    {
+        bool shown = AdsManager.I != null && AdsManager.I.ShowRewarded(() => GameManager.I.AddTime(AdsManager.I.RewardSeconds));
+        if (!shown) GameManager.I.ShowMessage(Localization.T("AD IS NOT READY"), 1.5f);
+    }
+
     // кнопка RESTART
     public void Restart()
     {

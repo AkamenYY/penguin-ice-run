@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     {
         timeLeft = level.timeLimit;
         Effects.ApplyVolumes();   // эффекты выключены клавишей J — пост-обработка тоже выключена
-        ShowMessage(level.startMessage, 4f);
+        ShowMessage(Localization.T(level.startMessage), 4f);
 
         // враги из данных уровня: префаб, точка, поворот, длина патруля
         foreach (EnemySpawn s in level.enemies)
@@ -66,9 +66,9 @@ public class GameManager : MonoBehaviour
         if (!Ending)
         {
             timeLeft -= Time.deltaTime;
-            if (timeLeft <= 0f) Lose("TIME UP!");
+            if (timeLeft <= 0f) Lose(Localization.T("TIME UP!"));
         }
-        if (levelText != null) levelText.text = level.title + "   " + Mathf.CeilToInt(Mathf.Max(timeLeft, 0f));
+        if (levelText != null) levelText.text = Localization.T(level.title) + "   " + Mathf.CeilToInt(Mathf.Max(timeLeft, 0f));
     }
 
     public void AddFish()
@@ -78,14 +78,14 @@ public class GameManager : MonoBehaviour
         if (before < level.fishGoal && fish >= level.fishGoal)
         {
             portal.Open();
-            ShowMessage("THE PORTAL IS OPEN!", 2.5f);
+            ShowMessage(Localization.T("THE PORTAL IS OPEN!"), 2.5f);
         }
     }
 
     public void ToggleEffects()
     {
         Effects.Toggle();
-        ShowMessage(Effects.On ? "EFFECTS ON" : "EFFECTS OFF", 1f);
+        ShowMessage(Localization.T(Effects.On ? "EFFECTS ON" : "EFFECTS OFF"), 1f);
     }
 
     // надпись по центру на несколько секунд
@@ -104,7 +104,7 @@ public class GameManager : MonoBehaviour
     // смерть: этот же уровень заново
     public void Restart()
     {
-        Lose("OOPS! TRY AGAIN");
+        Lose(Localization.T("OOPS! TRY AGAIN"));
     }
 
     void Lose(string message)
@@ -124,11 +124,11 @@ public class GameManager : MonoBehaviour
         Ending = true;
         totalFish += fish;
         SaveSystem.CompleteLevel(level.number, totalFish);   // СОХРАНЕНИЕ, момент 1: после уровня
-        ShowMessage("LEVEL COMPLETE!", 2.5f);
+        ShowMessage(Localization.T("LEVEL COMPLETE!"), 2.5f);
         Effects.Burst(Effects.S.winFx, player.transform.position + Vector3.up);   // конфетти
         AudioManager.Play(winClip, false);
         sceneToLoad = level.nextScene;
-        Invoke(nameof(LoadScene), 2.5f);
+        Invoke(nameof(NextLevel), 2.5f);
     }
 
     // СТОП-КАДР (hit stop): игра замирает на ~0.05 с при сильном ударе.
@@ -151,6 +151,20 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         if (hitStopping && !PauseMenu.Paused) Time.timeScale = 1f;   // сцена сменилась посреди стоп-кадра
+    }
+
+    // между уровнями: межстраничная реклама (AdsManager сам проверяет «не чаще раза в 3 минуты»), потом следующий уровень
+    void NextLevel()
+    {
+        if (AdsManager.I != null) AdsManager.I.ShowInterstitialBetweenLevels(LoadScene);
+        else LoadScene();
+    }
+
+    // награда за rewarded-рекламу (зовётся только из колбэка награды)
+    public void AddTime(float seconds)
+    {
+        timeLeft += seconds;
+        ShowMessage(string.Format(Localization.T("+{0} SECONDS!"), seconds), 2f);
     }
 
     void LoadScene()
