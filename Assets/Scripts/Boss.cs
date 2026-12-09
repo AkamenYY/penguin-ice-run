@@ -102,7 +102,7 @@ public class Boss : Enemy
         if (!dead && !phase2 && hp <= MaxHp() / 2)   // меньше половины жизней — вторая фаза
         {
             phase2 = true;
-            GameManager.I.ShowMessage("THE KING IS ANGRY!", 2f);
+            GameManager.I.ShowMessage(Localization.T("THE KING IS ANGRY!"), 2f);
         }
     }
 

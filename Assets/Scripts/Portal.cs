@@ -28,6 +28,6 @@ public class Portal : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         if (open) GameManager.I.LevelComplete();
-        else GameManager.I.ShowMessage("COLLECT MORE FISH!", 2f);
+        else GameManager.I.ShowMessage(Localization.T("COLLECT MORE FISH!"), 2f);
     }
 }

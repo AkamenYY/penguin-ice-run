@@ -20,16 +20,18 @@ public class MenuUI : MonoBehaviour
     public Slider sfxSlider;           // громкость звуков
     public GameObject confirmPanel;    // «Delete all progress?»
     public Text confirmText;
+    public Text languageText;          // кнопка «LANGUAGE: ENGLISH»
 
     void Start()
     {
         Time.timeScale = 1f;   // если вышли в меню с паузы — время снова идёт
 
         if (fishText != null)
-            fishText.text = "FISH RESCUED: " + GameManager.totalFish + "\nBEST: " + SaveSystem.Data.bestScore;
+            fishText.text = string.Format(Localization.T("FISH RESCUED: {0}\nBEST: {1}"), GameManager.totalFish, SaveSystem.Data.bestScore);
 
         if (musicSlider != null) musicSlider.value = SaveSystem.Data.musicVolume;
         if (sfxSlider != null) sfxSlider.value = SaveSystem.Data.sfxVolume;
+        ShowLanguage();
     }
 
     // ---------- выбор уровня ----------
@@ -41,7 +43,7 @@ public class MenuUI : MonoBehaviour
         {
             bool open = SaveSystem.Data.unlockedLevels.Contains(levels[i].number);
             levelButtons[i].interactable = open;
-            levelButtons[i].GetComponentInChildren<Text>().text = open ? levels[i].title : "LOCKED";
+            levelButtons[i].GetComponentInChildren<Text>().text = Localization.T(open ? levels[i].title : "LOCKED");
         }
     }
 
@@ -81,12 +83,31 @@ public class MenuUI : MonoBehaviour
         SaveSystem.Save();   // СОХРАНЕНИЕ, момент 2: настройки изменились
     }
 
+    // ---------- язык и privacy ----------
+
+    public void NextLanguage()   // кнопка LANGUAGE: EN → RU → KK
+    {
+        Localization.Next();
+        ShowLanguage();
+    }
+
+    void ShowLanguage()
+    {
+        if (languageText != null)
+            languageText.text = string.Format(Localization.T("LANGUAGE: {0}"), Localization.Names[Localization.Index]);
+    }
+
+    public void OpenPrivacy()    // кнопка PRIVACY POLICY — страница в интернете
+    {
+        Application.OpenURL(Resources.Load<AdsConfig>("Ads_Config").privacyUrl);
+    }
+
     // ---------- сброс прогресса ----------
 
     public void AskReset()
     {
         SaveData d = SaveSystem.Data;
-        confirmText.text = "Best score " + d.bestScore + " and " + d.unlockedLevels.Count + " unlocked levels will be deleted.";
+        confirmText.text = string.Format(Localization.T("Best score {0} and {1} unlocked levels will be deleted."), d.bestScore, d.unlockedLevels.Count);
         confirmPanel.SetActive(true);
     }
 

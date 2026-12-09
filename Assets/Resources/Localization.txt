@@ -1,0 +1,48 @@
+# key (English)	en	ru	kk
+PLAY	PLAY	ИГРАТЬ	ОЙНАУ
+SETTINGS	SETTINGS	НАСТРОЙКИ	БАПТАУЛАР
+QUIT	QUIT	ВЫХОД	ШЫҒУ
+The Walrus King stole all the fish. Bring them back home!	The Walrus King stole all the fish. Bring them back home!	Король моржей украл всю рыбу. Верни её домой!	Морж патшасы барлық балықты ұрлап кетті. Оларды үйге қайтар!
+Joystick / WASD — move     JUMP / Space — jump     FIRE / X — throw a snowball	Joystick / WASD — move     JUMP / Space — jump     FIRE / X — throw a snowball	Джойстик / WASD — бег     ПРЫЖОК / Пробел — прыжок     БРОСОК / X — снежок	Джойстик / WASD — жүру     СЕКІРУ / Space — секіру     ЛАҚТЫРУ / X — қар лақтыру
+SELECT LEVEL	SELECT LEVEL	ВЫБОР УРОВНЯ	ДЕҢГЕЙДІ ТАҢДА
+LEVEL 1	LEVEL 1	УРОВЕНЬ 1	1-ДЕҢГЕЙ
+LEVEL 2	LEVEL 2	УРОВЕНЬ 2	2-ДЕҢГЕЙ
+LEVEL 3	LEVEL 3	УРОВЕНЬ 3	3-ДЕҢГЕЙ
+BOSS	BOSS	БОСС	БОСС
+LOCKED	LOCKED	ЗАКРЫТО	ЖАБЫҚ
+BACK	BACK	НАЗАД	АРТҚА
+MUSIC	MUSIC	МУЗЫКА	МУЗЫКА
+SFX	SFX	ЗВУКИ	ДЫБЫСТАР
+RESET PROGRESS	RESET PROGRESS	СБРОС ПРОГРЕССА	ПРОГРЕСТІ ӨШІРУ
+DELETE ALL PROGRESS?	DELETE ALL PROGRESS?	УДАЛИТЬ ВЕСЬ ПРОГРЕСС?	БАРЛЫҚ ПРОГРЕСТІ ӨШІРУ КЕРЕК ПЕ?
+Best score and unlocked levels will be deleted.	Best score and unlocked levels will be deleted.	Рекорд и открытые уровни будут удалены.	Рекорд пен ашылған деңгейлер өшіріледі.
+Best score {0} and {1} unlocked levels will be deleted.	Best score {0} and {1} unlocked levels will be deleted.	Рекорд {0} и открытые уровни ({1}) будут удалены.	Рекорд {0} және ашылған {1} деңгей өшіріледі.
+CANCEL	CANCEL	ОТМЕНА	БОЛДЫРМАУ
+DELETE	DELETE	УДАЛИТЬ	ӨШІРУ
+LANGUAGE: {0}	LANGUAGE: {0}	ЯЗЫК: {0}	ТІЛ: {0}
+PRIVACY POLICY	PRIVACY POLICY	КОНФИДЕНЦИАЛЬНОСТЬ	ҚҰПИЯЛЫЛЫҚ
+PAUSED	PAUSED	ПАУЗА	ҮЗІЛІС
+RESUME	RESUME	ПРОДОЛЖИТЬ	ЖАЛҒАСТЫРУ
+RESTART	RESTART	ЗАНОВО	ҚАЙТА БАСТАУ
+MENU	MENU	МЕНЮ	МӘЗІР
+JUMP	JUMP	ПРЫЖОК	СЕКІРУ
+FIRE	FIRE	БРОСОК	ЛАҚТЫРУ
+YOU WIN!	YOU WIN!	ПОБЕДА!	ЖЕҢІС!
+WALRUS KING	WALRUS KING	КОРОЛЬ МОРЖЕЙ	МОРЖ ПАТШАСЫ
+The Walrus King is defeated and the fish are back home!	The Walrus King is defeated and the fish are back home!	Король моржей побеждён, рыба вернулась домой!	Морж патшасы жеңілді, балықтар үйге оралды!
+FISH RESCUED: {0}\nBEST: {1}	FISH RESCUED: {0}\nBEST: {1}	СПАСЕНО РЫБ: {0}\nРЕКОРД: {1}	ҚҰТҚАРЫЛҒАН БАЛЫҚ: {0}\nРЕКОРД: {1}
+COLLECT 5 FISH TO OPEN THE PORTAL!	COLLECT 5 FISH TO OPEN THE PORTAL!	СОБЕРИ 5 РЫБ, ЧТОБЫ ОТКРЫТЬ ПОРТАЛ!	ПОРТАЛДЫ АШУ ҮШІН 5 БАЛЫҚ ЖИНА!
+WATCH OUT FOR SEALS AND FALLING ICICLES!	WATCH OUT FOR SEALS AND FALLING ICICLES!	ОСТОРОЖНО: ТЮЛЕНИ И ПАДАЮЩИЕ СОСУЛЬКИ!	ИТБАЛЫҚТАР МЕН ҚҰЛАҒАН СҮҢГІЛЕРДЕН САҚ БОЛ!
+SEALS CHASE, SNOWMEN SHOOT, THE WALRUS CHARGES!	SEALS CHASE, SNOWMEN SHOOT, THE WALRUS CHARGES!	ТЮЛЕНИ ГОНЯТСЯ, СНЕГОВИКИ СТРЕЛЯЮТ, МОРЖ ТАРАНИТ!	ИТБАЛЫҚТАР ҚУАДЫ, АҚҚАЛАЛАР АТАДЫ, МОРЖ ШАБУЫЛДАЙДЫ!
+DEFEAT THE WALRUS KING!  FIRE = SNOWBALL	DEFEAT THE WALRUS KING!  FIRE = SNOWBALL	ПОБЕДИ КОРОЛЯ МОРЖЕЙ!  БРОСОК = СНЕЖОК	МОРЖ ПАТШАСЫН ЖЕҢ!  ЛАҚТЫРУ = ҚАР КЕСЕГІ
+THE PORTAL IS OPEN!	THE PORTAL IS OPEN!	ПОРТАЛ ОТКРЫТ!	ПОРТАЛ АШЫЛДЫ!
+COLLECT MORE FISH!	COLLECT MORE FISH!	СОБЕРИ БОЛЬШЕ РЫБЫ!	ТАҒЫ БАЛЫҚ ЖИНА!
+LEVEL COMPLETE!	LEVEL COMPLETE!	УРОВЕНЬ ПРОЙДЕН!	ДЕҢГЕЙ ӨТТІ!
+TIME UP!	TIME UP!	ВРЕМЯ ВЫШЛО!	УАҚЫТ БІТТІ!
+OOPS! TRY AGAIN	OOPS! TRY AGAIN	ОЙ! ПОПРОБУЙ ЕЩЁ	ОЙ! ТАҒЫ БАЙҚАП КӨР
+THE KING IS ANGRY!	THE KING IS ANGRY!	КОРОЛЬ В ЯРОСТИ!	ПАТША АШУЛАНДЫ!
+EFFECTS ON	EFFECTS ON	ЭФФЕКТЫ ВКЛ	ЭФФЕКТТЕР ҚОСУЛЫ
+EFFECTS OFF	EFFECTS OFF	ЭФФЕКТЫ ВЫКЛ	ЭФФЕКТТЕР ӨШІРУЛІ
++30 SEC (AD)	+30 SEC (AD)	+30 СЕК (РЕКЛАМА)	+30 СЕК (ЖАРНАМА)
++{0} SECONDS!	+{0} SECONDS!	+{0} СЕКУНД!	+{0} СЕКУНД!
+AD IS NOT READY	AD IS NOT READY	РЕКЛАМА НЕ ГОТОВА	ЖАРНАМА ДАЙЫН ЕМЕС
